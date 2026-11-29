@@ -21,7 +21,7 @@ export const Inicio = () => {
     <>
       <section className={styles.heroSection}>
         <img
-          src="/images/landing/pic_09.jpg"
+          src="/images/landing/pic_09.webp"
           alt="Banner principal PS4Store"
           className={styles.heroImage}
         />
