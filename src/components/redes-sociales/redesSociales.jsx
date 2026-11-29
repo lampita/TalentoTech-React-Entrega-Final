@@ -15,7 +15,7 @@ function RedesSociales() {
         rel="noopener noreferrer"
         aria-label="Instagram"
       >
-        <Instagram size={24} color="#E1306C" />
+        <Instagram size={24} color="#ffffff" />
       </a>
 
       <a
@@ -24,7 +24,7 @@ function RedesSociales() {
         rel="noopener noreferrer"
         aria-label="Facebook"
       >
-        <Facebook size={24} color="#1877F2" />
+        <Facebook size={24} color="#ffffff" />
       </a>
 
       <a
@@ -42,7 +42,7 @@ function RedesSociales() {
         rel="noopener noreferrer"
         aria-label="YouTube"
       >
-        <Youtube size={24} color="#FF0000" />
+        <Youtube size={24} color="#ffffff" />
       </a>
 
       <a
@@ -51,7 +51,7 @@ function RedesSociales() {
         rel="noopener noreferrer"
         aria-label="WhatsApp"
       >
-        <Whatsapp size={24} color="#25D366" />
+        <Whatsapp size={24} color="#ffffff" />
       </a>
     </div>
   );
