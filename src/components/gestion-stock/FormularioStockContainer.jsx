@@ -1,8 +1,9 @@
-import { FormularioProducto } from "./FormularioProducto";
+import { FormularioStockProducto } from "./FormularioStockProducto";
 import { useState, useEffect } from "react";
 import { db } from "../../firestore/config";
 import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { Spinner } from "../spinner/Spinner";
+import { Alert } from "react-bootstrap";
 
 const apiKey = import.meta.env.VITE_API_KEY_IMGBB;
 
@@ -18,7 +19,7 @@ const estadoInicial = {
   image: "",
 };
 
-export function FormularioContainer({
+export function FormularioStockContainer({
   productoAEditar,
   limpiarEdicion,
   recargarProductos,
@@ -27,7 +28,7 @@ export function FormularioContainer({
   const [cargando, setCargando] = useState(false);
 
   const [imagenFile, setImagenFile] = useState(null);
-
+  const [alerta, setAlerta] = useState(null);
   const modoEdicion = Boolean(productoAEditar);
 
   useEffect(() => {
@@ -78,12 +79,14 @@ export function FormularioContainer({
     const idLimpio = String(datosForm.id).trim();
 
     if (!idLimpio) {
-      alert("Por favor, ingresá un ID válido para el producto.");
+      setAlerta("Por favor, ingresá un ID válido para el producto.");
+      setTimeout(() => setAlerta(null), 2000);
       return;
     }
 
     if (!modoEdicion && !imagenFile) {
-      alert("Por favor, selecciona una imagen para el producto.");
+      setAlerta("Por favor, selecciona una imagen para el producto.");
+      setTimeout(() => setAlerta(null), 2000);
       return;
     }
     setCargando(true);
@@ -107,12 +110,16 @@ export function FormularioContainer({
         };
 
         await updateDoc(productoRef, datosActualizados);
-        alert("¡Producto actualizado con éxito!");
+        setAlerta("¡Producto actualizado con éxito!");
+        setTimeout(() => setAlerta(null), 2000);
+
         limpiarEdicion();
       } else {
         const docSnap = await getDoc(productoRef);
         if (docSnap.exists()) {
-          alert(`El ID "${idLimpio}" ya está en uso. Elegí otro.`);
+          setAlerta(`El ID "${idLimpio}" ya está en uso. Elegí otro.`);
+          setTimeout(() => setAlerta(null), 2000);
+
           return;
         }
 
@@ -128,8 +135,8 @@ export function FormularioContainer({
         };
 
         await setDoc(productoRef, productoCompleto);
-
-        alert("¡Producto agregado con éxito!");
+        setAlerta("¡Producto agregado con éxito!");
+        setTimeout(() => setAlerta(null), 2000);
       }
 
       setDatosForm(estadoInicial);
@@ -138,36 +145,45 @@ export function FormularioContainer({
       recargarProductos();
     } catch (error) {
       console.error("Error en el proceso de envío:", error);
-      alert("Hubo un error al guardar el producto.");
-    }finally {
-      
-      setCargando(false);}
+      setAlerta("Hubo un error al guardar el producto.");
+      setTimeout(() => setAlerta(null), 2000);
+    } finally {
+      setCargando(false);
+    }
   };
-if (cargando) {
-  return (
-    <div
-      style={{
-        
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        boxSizing: "border-box",
-      }}
-    >
-      <Spinner />
-    </div>
-  );
-}
+  if (cargando) {
+    return (
+      <div
+        style={{
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxSizing: "border-box",
+        }}
+      >
+        <Spinner />
+      </div>
+    );
+  }
 
   return (
-    <FormularioProducto
-      datosForm={datosForm}
-      manejarCambio={manejarCambio}
-      manejarEnvio={manejarEnvio}
-      manejarCambioImagen={manejarCambioImagen}
-      modoEdicion={modoEdicion}
-      cancelarEdicion={cancelarEdicion}
-    />
+    <>
+      <div>
+        {alerta && (
+          <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
+            {alerta}
+          </Alert>
+        )}
+      </div>
+      <FormularioStockProducto
+        datosForm={datosForm}
+        manejarCambio={manejarCambio}
+        manejarEnvio={manejarEnvio}
+        manejarCambioImagen={manejarCambioImagen}
+        modoEdicion={modoEdicion}
+        cancelarEdicion={cancelarEdicion}
+      />
+    </>
   );
 }

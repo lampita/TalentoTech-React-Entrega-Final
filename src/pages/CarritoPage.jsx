@@ -1,5 +1,6 @@
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import marioImg from "../assets/images/cart/mariokart.webp";
 import { BotonTriangulo } from "../components/botones-mando/BotonTriangulo";
 import { BotonEquis } from "../components/botones-mando/BotonEquis";
@@ -7,6 +8,8 @@ import { BotonCuadrado } from "../components/botones-mando/BotonCuadrado";
 import { BotonCirculo } from "../components/botones-mando/BotonCirculo";
 import { Tooltip } from "react-tooltip";
 import styles from "./CarritoPage.module.css";
+import Alert from "react-bootstrap/Alert";
+import { Spinner } from "../components/spinner/Spinner";
 
 export const CarritoPage = () => {
   const {
@@ -18,6 +21,8 @@ export const CarritoPage = () => {
     clearCart,
   } = useCart();
   const navigate = useNavigate();
+  const [alerta, setAlerta] = useState(null);
+  const [procesandoPago, setProcesandoPago] = useState(false);
 
   if (cart.length === 0) {
     return (
@@ -37,7 +42,16 @@ export const CarritoPage = () => {
 
   return (
     <div className={styles.cartPageContainer}>
-      <h2 className={styles.pageTitle}>Carrito de Compras</h2>
+      <div>{procesandoPago && <Spinner />}</div>
+      <div>
+        {alerta && (
+          <>
+            <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
+              {alerta}
+            </Alert>
+          </>
+        )}
+      </div>
 
       <div className={styles.cartContent}>
         <div className={styles.itemsList}>
@@ -69,7 +83,6 @@ export const CarritoPage = () => {
                 </span>
               </div>
 
-              
               <div className={styles.dpadContainer}>
                 <BotonTriangulo
                   className={`${styles.dpadBtn} ${styles.topBtn}`}
@@ -116,7 +129,7 @@ export const CarritoPage = () => {
           </div>
           <div className={styles.summaryRow}>
             <span>Envío</span>
-            <span className={styles.freeShipping}>Gratis</span>
+            <span className={styles.freeShipping}>{totalPrice >20000 ? "Gratis": "$ 12.000" }</span>
           </div>
 
           <div className={styles.divider}></div>
@@ -124,13 +137,24 @@ export const CarritoPage = () => {
           <div className={styles.totalRow}>
             <span>Total General:</span>
             <span className={styles.totalAmount}>
-              ${totalPrice.toLocaleString("es-AR")}
+              {totalPrice >20000 ? totalPrice.toLocaleString("es-AR"): totalPrice + 12000}
+              
             </span>
           </div>
 
           <button
             className={styles.checkoutBtn}
-            onClick={() => alert("Procesando pago ...")}
+            onClick={() => {
+              setProcesandoPago(true);
+
+              setTimeout(
+                () => setAlerta("Tu Pago fue Rechazado por falta de fondos..."),
+                2000,
+              );
+
+              setTimeout(() => setAlerta(null), 4000);
+              setTimeout(() => setProcesandoPago(false), 4000);
+            }}
           >
             Finalizar Compra
           </button>

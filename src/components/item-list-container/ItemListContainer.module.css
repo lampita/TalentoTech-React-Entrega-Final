@@ -72,7 +72,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px; /* Espacio exacto entre la estrella y la palabra */
+  gap: 8px; 
 }
 
 .favFilter.active {

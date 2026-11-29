@@ -5,16 +5,19 @@ import { IconoEstrellaVacia } from "../icons/IconoEstrellaVacia";
 import { IconoEstrellaRellena } from "../icons/IconoEstrellaRellena";
 import styles from "./Item.module.css";
 
-
 export const Item = ({ game }) => {
-  const { id, title, price, image } = game;
+  const { id, title, price, image, stock } = game;
   const { addToCart, favoritos, toggleFavorito } = useCart();
 
   const [isAdding, setIsAdding] = useState(false);
 
   const isFavorite = favoritos.includes(id);
+  
+  const sinStock = !stock || Number(stock) <= 0;
 
   const handleAddToCart = () => {
+    if (sinStock) return;
+
     setIsAdding(true);
     addToCart(game);
 
@@ -24,10 +27,12 @@ export const Item = ({ game }) => {
   };
 
   return (
-    <div className={styles.gameCard}>
+    <div className={`${styles.gameCard} ${sinStock ? styles.cardSinStock : ""}`}>
       <Link to={`/producto/${id}`} className={styles.gameImageLink}>
         <div className={styles.gameImageContainer}>
           <img src={image} alt={title} className={styles.gameImage} />
+          
+          {sinStock && <span className={styles.badgeSinStock}>Sin Stock</span>}
         </div>
       </Link>
 
@@ -59,11 +64,13 @@ export const Item = ({ game }) => {
           </div>
 
           <button
-            className={`${styles.addToCartBtn} ${isAdding ? styles.btnDisabled : ""}`}
+            className={`${styles.addToCartBtn} ${
+              isAdding || sinStock ? styles.btnDisabled : ""
+            } ${sinStock ? styles.btnSinStock : ""}`}
             onClick={handleAddToCart}
-            disabled={isAdding}
+            disabled={isAdding || sinStock}
           >
-            {isAdding ? "Agregado!" : "Agregar"}
+            {sinStock ? "Sin Stock" : isAdding ? "Agregado!" : "Agregar"}
           </button>
         </div>
       </div>

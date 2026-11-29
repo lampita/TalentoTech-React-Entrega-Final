@@ -1,6 +1,7 @@
 import styles from "./Footer.module.css";
 import { useState } from "react";
 import NosotrosList from "./NosotrosList";
+import RedesSociales from "../redes-sociales/redesSociales";
 
 function Footer() {
   const [mostrarNosotros, setMostrarNosotros] = useState(false);
@@ -19,7 +20,9 @@ function Footer() {
             © 2026 Todos los derechos reservados.
           </span>
         </div>
-
+        <div>
+          <RedesSociales />
+        </div>
         <nav className={styles.navSection}>
           <button
             className={`${styles.button} ${mostrarNosotros ? styles.buttonActive : ""}`}

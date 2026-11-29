@@ -44,10 +44,10 @@ export const Inicio = () => {
         </div>
 
         <div className={styles.textHalf}>
-          <h2 className="display-6 fw-bold mb-3">Un universo de juegos </h2>
+          <h2 className="display-6 fw-bold mb-3">Universo de juegos </h2>
           <p className="lead text-muted">
             Descubre nuestra selección. Un surtido completo de
-            géneros para todas las edades y estados de ánimo.
+            géneros para todas las edades y estados de ánimos.
           </p>
         </div>
       </section>

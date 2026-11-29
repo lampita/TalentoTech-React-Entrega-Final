@@ -3,6 +3,7 @@ import { useState } from "react";
 import { db } from "../../firestore/config";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { Spinner } from "../spinner/Spinner";
+import { Alert } from "react-bootstrap";
 
 const estadoInicial = {
   codigo: "",
@@ -15,6 +16,7 @@ export function FormularioContainerCupones({ recargarCupones }) {
   const [datosForm, setDatosForm] = useState(estadoInicial);
   const [cargando, setCargando] = useState(false);
 
+  const [alerta, setAlerta] = useState(null);
   const manejarCambio = (evento) => {
     const { name, value } = evento.target;
     setDatosForm((prev) => ({
@@ -29,7 +31,9 @@ export function FormularioContainerCupones({ recargarCupones }) {
     const codigoLimpio = String(codigoFinal || "").trim();
 
     if (!codigoLimpio) {
-      alert("Por favor, ingresá un código válido para el cupón.");
+      setAlerta("Por favor, ingresá un código válido para el cupón.");
+      setTimeout(() => setAlerta(null), 2000);
+
       return;
     }
 
@@ -39,7 +43,8 @@ export function FormularioContainerCupones({ recargarCupones }) {
 
       const docSnap = await getDoc(cuponRef);
       if (docSnap.exists()) {
-        alert(`El cupón "${codigoLimpio}" ya existe. Intentá nuevamente.`);
+        setAlerta(`El cupón "${codigoLimpio}" ya existe. Intentá nuevamente.`);
+        setTimeout(() => setAlerta(null), 2000);
         return;
       }
 
@@ -47,12 +52,14 @@ export function FormularioContainerCupones({ recargarCupones }) {
         codigo: codigoLimpio,
         descripcion: datosForm.descripcion.trim(),
         descuento: Number(datosForm.descuento),
-        vencimiento: datosForm.vencimiento, 
+        vencimiento: datosForm.vencimiento,
       };
 
       await setDoc(cuponRef, cuponCompleto);
 
-      alert("¡Cupón agregado con éxito!");
+      setAlerta("¡Cupón agregado con éxito!");
+      setTimeout(() => setAlerta(null), 2000);
+      
       setDatosForm(estadoInicial);
 
       if (recargarCupones) {
@@ -82,11 +89,18 @@ export function FormularioContainerCupones({ recargarCupones }) {
     );
   }
 
-  return (
+  return (<>
+        <div>
+        {alerta && (
+          <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
+            {alerta}
+          </Alert>
+        )}
+      </div>
     <FormularioCupones
       datosForm={datosForm}
       manejarCambio={manejarCambio}
       manejarEnvio={manejarEnvio}
-    />
+    /></>
   );
 }

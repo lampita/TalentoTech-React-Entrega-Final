@@ -13,12 +13,15 @@
   display: block;
 }
 
+h2{
+  color:#0e3a65;
+}
 .featureSection {
   display: flex;
   width: 100%;
   min-height: 75vh;
   align-items: center;
-  background: linear-gradient(to bottom, #4f4f4f, #d3d3d3);
+  background: linear-gradient(to bottom, #190D1D, #d3d3d3);
   border-bottom: 1px solid #e9ecef;
 }
 

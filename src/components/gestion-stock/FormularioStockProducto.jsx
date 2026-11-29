@@ -1,6 +1,6 @@
-import styles from "./FormularioProducto.module.css";
+import styles from "./FormularioStockProducto.module.css";
 
-export function FormularioProducto({
+export function FormularioStockProducto({
   datosForm,
   manejarCambio,
   manejarEnvio,

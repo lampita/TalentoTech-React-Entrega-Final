@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
 import { db } from "../../firestore/config";
-import { FormularioContainer } from "./FormularioContainer";
+import { FormularioStockContainer } from "./FormularioStockContainer";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
-import styles from "./Gestion.module.css";
+import styles from "./GestionStock.module.css";
 import { Tooltip } from "react-tooltip";
+import { Alert, Modal, Button } from "react-bootstrap";
 
-const Gestion = () => {
+const GestionStock = () => {
   const [productos, setProductos] = useState([]);
+  const [idAEliminar, setIdAEliminar] = useState(null);
   const [productoAEditar, setProductoAEditar] = useState(null);
+  const [alerta, setAlerta] = useState(null);
 
   const obtenerProductos = async () => {
     const productosRef = collection(db, "productos");
@@ -18,31 +21,68 @@ const Gestion = () => {
     setProductos(lista);
   };
 
+  const solicitarEliminacion = (id) => {
+    setIdAEliminar(id);
+  };
+
   useEffect(() => {
     obtenerProductos();
   }, []);
 
-  const handleDelete = async (id) => {
-    const confirmacion = window.confirm(
-      "¿Está seguro de que desea eliminar este producto?",
-    );
-    if (confirmacion) {
-      await deleteDoc(doc(db, "productos", id));
-      setProductos((prev) => prev.filter((prod) => prod.id !== id));
-      if (productoAEditar?.id === id) setProductoAEditar(null);
-      alert("Producto eliminado.");
+  const confirmarEliminacion = async () => {
+    if (!idAEliminar) return;
+
+    try {
+      await deleteDoc(doc(db, "productos", idAEliminar));
+      setProductos((prev) => prev.filter((prod) => prod.id !== idAEliminar));
+      if (productoAEditar?.id === idAEliminar) setProductoAEditar(null);
+      setIdAEliminar(null);
+      setAlerta("Producto Eliminado");
+      setTimeout(() => setAlerta(null), 3000);
+    } catch (error) {
+      console.error("Error al eliminar el producto:", error);
+      setIdAEliminar(null);
+      setAlerta("Error. No se pudo eliminar el producto");
+      setTimeout(() => setAlerta(null), 3000);
     }
   };
 
   return (
     <section className={styles.contenedorPrincipal}>
+      <Modal
+        show={idAEliminar !== null}
+        onHide={() => setIdAEliminar(null)}
+        centered
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Confirmar eliminación</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          ¿Está seguro de que desea eliminar este producto? Esta acción no se puede deshacer.
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setIdAEliminar(null)}>
+            Cancelar
+          </Button>
+          <Button variant="danger" onClick={confirmarEliminacion}>
+            Eliminar
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
       <header className={styles.headerTitulo}>
         <h2>Gestión de Stock</h2>
       </header>
-
+      <div>
+        {alerta && (
+          <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
+            {alerta}
+          </Alert>
+        )}
+      </div>
       <div className={styles.layoutGrid}>
         <aside className={styles.columnaFormulario}>
-          <FormularioContainer
+          <FormularioStockContainer
             productoAEditar={productoAEditar}
             limpiarEdicion={() => setProductoAEditar(null)}
             recargarProductos={obtenerProductos}
@@ -64,8 +104,11 @@ const Gestion = () => {
                   <h4 className={styles.tituloJuego}>{prod.title}</h4>
                 </div>
 
-                <p className={styles.descripcionCorta} data-tooltip-id="descri-tooltip"
-                  data-tooltip-content={prod.descripcion}>
+                <p
+                  className={styles.descripcionCorta}
+                  data-tooltip-id="descri-tooltip"
+                  data-tooltip-content={prod.descripcion}
+                >
                   {prod.descripcion}
                 </p>
 
@@ -93,7 +136,7 @@ const Gestion = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleDelete(prod.id)}
+                  onClick={() => solicitarEliminacion(prod.id)}
                   className={styles.btnEliminar}
                 >
                   Eliminar
@@ -103,11 +146,11 @@ const Gestion = () => {
           ))}
         </div>
       </div>
-            <Tooltip
+      <Tooltip
         id="descri-tooltip"
         place="bottom"
         style={{
-          maxWidth:"50vh",
+          maxWidth: "50vh",
           backgroundColor: "#121926",
           color: "#ffffff",
           border: "1px solid #0072ce",
@@ -115,7 +158,7 @@ const Gestion = () => {
           fontFamily: "Plus Jakarta Sans, sans-serif",
           fontSize: "0.85rem",
           boxShadow: "0 4px 15px rgba(0, 114, 206, 0.3)",
-          textAlignLast:"left",
+          textAlignLast: "left",
           zIndex: 999,
         }}
       />
@@ -123,4 +166,4 @@ const Gestion = () => {
   );
 };
 
-export default Gestion;
+export default GestionStock;

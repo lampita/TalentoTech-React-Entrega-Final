@@ -4,10 +4,12 @@ import { FormularioContainerCupones } from "./FormularioContainerCupones";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import styles from "./GestionCupones.module.css";
 import { Cupon } from "../cupon/Cupon";
-
+import { Alert, Modal, Button } from "react-bootstrap";
 
 const GestionCupones = () => {
   const [cupones, setCupones] = useState([]);
+  const [alerta, setAlerta] = useState(null);
+  const [idAEliminar, setIdAEliminar] = useState(null);
 
   const obtenerEstiloPorMonto = (porcentaje) => {
     const monto = Number(porcentaje);
@@ -18,6 +20,10 @@ const GestionCupones = () => {
     } else {
       return { fondo: "#9C6F44", texto: "#FFFFFF" };
     }
+  };
+
+  const solicitarEliminacion = (id) => {
+    setIdAEliminar(id);
   };
 
   const obtenerCupones = async () => {
@@ -55,27 +61,56 @@ const GestionCupones = () => {
     });
   };
 
-  const handleDelete = async (idDocumento) => {
-    const confirmacion = window.confirm(
-      "¿Está seguro de que desea eliminar este cupón?",
-    );
-    if (!confirmacion) return;
+  const confirmarEliminacion = async () => {
+    if (!idAEliminar) return;
 
     try {
-      await deleteDoc(doc(db, "cupones", idDocumento));
-      setCupones((prev) => prev.filter((cupon) => cupon.id !== idDocumento));
-      alert("Cupón eliminado.");
+      await deleteDoc(doc(db, "cupones", idAEliminar));
+      setCupones((prev) => prev.filter((cupon) => cupon.id !== idAEliminar));
+      setIdAEliminar(null);
+      setAlerta("Cupón Eliminado");
+      setTimeout(() => setAlerta(null), 3000);
     } catch (error) {
       console.error("Error al eliminar el cupón:", error);
-      alert("No se pudo eliminar el cupón.");
+      setIdAEliminar(null);
+      setAlerta("Error. No se pudo eliminar el Cupón");
+      setTimeout(() => setAlerta(null), 3000);
     }
   };
 
   return (
     <section className={styles.contenedorPrincipal}>
+      <Modal
+        show={idAEliminar !== null}
+        onHide={() => setIdAEliminar(null)}
+        centered
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Confirmar eliminación</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          ¿Está seguro de que desea eliminar este cupón? Esta acción no se puede deshacer.
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setIdAEliminar(null)}>
+            Cancelar
+          </Button>
+          <Button variant="danger" onClick={confirmarEliminacion}>
+            Eliminar
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
       <header className={styles.headerTitulo}>
         <h2>Gestión de Cupones</h2>
       </header>
+      <div>
+        {alerta && (
+          <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
+            {alerta}
+          </Alert>
+        )}
+      </div>
 
       <div className={styles.layoutGrid}>
         <aside className={styles.columnaFormulario}>
@@ -112,7 +147,7 @@ const GestionCupones = () => {
                 <div className={styles.acciones}>
                   <button
                     type="button"
-                    onClick={() => handleDelete(cupon.id)}
+                    onClick={() => solicitarEliminacion(cupon.id)}
                     className={styles.btnEliminar}
                   >
                     Eliminar

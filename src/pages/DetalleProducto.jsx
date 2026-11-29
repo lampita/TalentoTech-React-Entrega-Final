@@ -9,6 +9,7 @@ import { Spinner } from "../components/spinner/Spinner";
 import { useCart } from "../context/CartContext";
 
 import styles from "./DetalleProducto.module.css";
+
 export const DetalleProducto = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -22,7 +23,12 @@ export const DetalleProducto = () => {
   const [isAdding, setIsAdding] = useState(false);
   const isFavorite = favoritos.includes(id);
 
+  // Verificamos si no hay stock (usamos ?. porque producto inicia en null)
+  const sinStock = !producto?.stock || Number(producto.stock) <= 0;
+
   const handleAddToCart = () => {
+    if (sinStock) return; // Bloqueo de seguridad
+
     setIsAdding(true);
     addToCart(producto);
 
@@ -71,8 +77,9 @@ export const DetalleProducto = () => {
           <img
             src={producto.image}
             alt={producto.title}
-            className={styles.gameImage}
+            className={`${styles.gameImage} ${sinStock ? styles.imageSinStock : ""}`}
           />
+          {sinStock && <span className={styles.badgeSinStock}>Sin Stock</span>}
         </div>
 
         <h3 className={styles.gameTitle}>{producto.title}</h3>
@@ -96,11 +103,13 @@ export const DetalleProducto = () => {
 
         <span className={styles.subtitleContainer}>
           <button
-            className={`${styles.addToCartBtn} ${isAdding ? styles.btnDisabled : ""}`}
+            className={`${styles.addToCartBtn} ${
+              isAdding || sinStock ? styles.btnDisabled : ""
+            } ${sinStock ? styles.btnSinStock : ""}`}
             onClick={handleAddToCart}
-            disabled={isAdding}
+            disabled={isAdding || sinStock}
           >
-            {isAdding ? "Agregado!" : "Agregar"}
+            {sinStock ? "Sin Stock" : isAdding ? "Agregado!" : "Agregar"}
           </button>
 
           <button
