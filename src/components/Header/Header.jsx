@@ -2,6 +2,7 @@ import styles from "./Header.module.css";
 import { NavLink, Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
+import { Tooltip } from "react-tooltip";
 
 export const Header = () => {
   const { totalItems } = useCart();
@@ -89,7 +90,10 @@ export const Header = () => {
         <div className={styles.accionesDerecha}>
           {user ? (
             <div className={styles.userBadge}>
-              <span className={styles.userEmail} title={user.email}>
+              
+                             
+              <span className={styles.userEmail} data-tooltip-id="mail-tooltip"
+                  data-tooltip-content={user.email}>
                 👤 {user.email.split("@")[0]}
               </span>
               <button
@@ -112,6 +116,20 @@ export const Header = () => {
           </NavLink>
         </div>
       </div>
+            <Tooltip
+        id="mail-tooltip"
+        place="bottom"
+        style={{
+          backgroundColor: "#121926",
+          color: "#ffffff",
+          border: "1px solid #0072ce",
+          borderRadius: "8px",
+          fontFamily: "Plus Jakarta Sans, sans-serif",
+          fontSize: "0.85rem",
+          boxShadow: "0 4px 15px rgba(0, 114, 206, 0.3)",
+          zIndex: 999,
+        }}
+      />
     </header>
   );
 };

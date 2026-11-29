@@ -5,6 +5,7 @@ import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import styles from "./GestionCupones.module.css";
 import { Cupon } from "../cupon/Cupon";
 
+
 const GestionCupones = () => {
   const [cupones, setCupones] = useState([]);
 
@@ -34,16 +35,13 @@ const GestionCupones = () => {
     }
   };
 
-  
   useEffect(() => {
     obtenerCupones();
   }, []);
 
-  
   const formatearFechaNativa = (fechaISO) => {
     if (!fechaISO) return "Sin vencimiento";
 
-  
     const fecha = fechaISO?.toDate
       ? fechaISO.toDate()
       : new Date(`${fechaISO}T00:00:00`);
@@ -59,7 +57,7 @@ const GestionCupones = () => {
 
   const handleDelete = async (idDocumento) => {
     const confirmacion = window.confirm(
-      "¿Está seguro de que desea eliminar este cupón?"
+      "¿Está seguro de que desea eliminar este cupón?",
     );
     if (!confirmacion) return;
 
@@ -103,17 +101,12 @@ const GestionCupones = () => {
                 <div className={styles.infoJuego}>
                   <div className={styles.filaSuperior}>
                     <span className={styles.badgeId}>
-                      # {cupon.codigo || cupon.id}
+                      {cupon.codigo || cupon.id}
                     </span>
                     <h4 className={styles.tituloJuego}>{cupon.descuento}%</h4>
                   </div>
                   <span className={styles.precio}>Vence: {vence}</span>
-                  <p
-                    className={styles.descripcionCorta}
-                    title={cupon.descripcion}
-                  >
-                    {cupon.descripcion}
-                  </p>
+                  <p>{cupon.descripcion}</p>
                 </div>
 
                 <div className={styles.acciones}>

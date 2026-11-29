@@ -3,6 +3,7 @@ import { db } from "../../firestore/config";
 import { FormularioContainer } from "./FormularioContainer";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import styles from "./Gestion.module.css";
+import { Tooltip } from "react-tooltip";
 
 const Gestion = () => {
   const [productos, setProductos] = useState([]);
@@ -63,7 +64,8 @@ const Gestion = () => {
                   <h4 className={styles.tituloJuego}>{prod.title}</h4>
                 </div>
 
-                <p className={styles.descripcionCorta} title={prod.descripcion}>
+                <p className={styles.descripcionCorta} data-tooltip-id="descri-tooltip"
+                  data-tooltip-content={prod.descripcion}>
                   {prod.descripcion}
                 </p>
 
@@ -101,6 +103,22 @@ const Gestion = () => {
           ))}
         </div>
       </div>
+            <Tooltip
+        id="descri-tooltip"
+        place="bottom"
+        style={{
+          maxWidth:"50vh",
+          backgroundColor: "#121926",
+          color: "#ffffff",
+          border: "1px solid #0072ce",
+          borderRadius: "8px",
+          fontFamily: "Plus Jakarta Sans, sans-serif",
+          fontSize: "0.85rem",
+          boxShadow: "0 4px 15px rgba(0, 114, 206, 0.3)",
+          textAlignLast:"left",
+          zIndex: 999,
+        }}
+      />
     </section>
   );
 };

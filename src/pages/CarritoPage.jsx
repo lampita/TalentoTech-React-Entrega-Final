@@ -69,7 +69,7 @@ export const CarritoPage = () => {
                 </span>
               </div>
 
-              {/* Contenedor del mando con los Tooltips enlazados */}
+              
               <div className={styles.dpadContainer}>
                 <BotonTriangulo
                   className={`${styles.dpadBtn} ${styles.topBtn}`}

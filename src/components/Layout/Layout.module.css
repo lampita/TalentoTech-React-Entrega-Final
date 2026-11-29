@@ -4,11 +4,17 @@
   min-height: 100vh;
 }
 
+/* Para el resto de las páginas */
 .mainContent {
   flex: 1;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 10px 20px;
-  
+}
+
+/* Exclusivo para Inicio: sin márgenes ni límite de ancho */
+.mainFull {
+  flex: 1;
+  width: 100%;
 }

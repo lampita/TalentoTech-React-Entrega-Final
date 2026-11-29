@@ -5,14 +5,13 @@ import { Inicio } from "./pages/Inicio";
 import { DetalleProducto } from "./pages/DetalleProducto";
 import { CarritoPage } from "./pages/CarritoPage";
 import { Tooltip } from "react-tooltip";
-
 import GestionCupones from "./components/gestion-cupones/GestionCupones";
 import Gestion from "./components/gestion-stock/Gestion";
 import Registro from "./components/registro/Registro";
 import ProtectedRoute from "./components/protected-route/ProtectedRoute";
 import Login from "./components/login/Login";
-
 import "./App.css";
+
 
 function App() {
   return (
