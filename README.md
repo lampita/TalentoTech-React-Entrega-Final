@@ -1,5 +1,10 @@
-#  **Proyecto Entrega Final Talento Tech. Simulación Front End e-commerce de venta de juegos para PS4. Tecnologías utilizadas: Node.js, React, Firestore, React-Bootstrap, React-Bootstrap-Icons, React-Tooltip.**
-### **Para utlizar: Tener instalado node.js y correr npm install en la carpeta del proyecto donde está guardado el archivo package.json. Luego de instaladas las dependencias, correr npm run dev (asegurarse de estar nuevamente en la carpeta raiz).**
+#  **Proyecto Talento Tech Entrega Final. 
+
+Simulación Front End e-commerce de venta de juegos para PS4. 
+
+Tecnologías empleadas: Node.js, React, Firestore, React-Bootstrap, React-Bootstrap-Icons, React-Tooltip.
+
+Para utlizar: Tener instalado node.js y correr npm install en la carpeta del proyecto (donde está guardado el archivo package.json). Luego de instaladas las dependencias, correr npm run dev (asegurarse de estar nuevamente en la carpeta raiz).
 
 ## 📌 **Requerimiento #1: CRUD de productos con Firebase-FireStore. CRUD de Cupones.**
 
