@@ -92,7 +92,12 @@ El carrito de compras es funcional. Permite la manipulación de las cantidades d
 
 Adicionalmente se implementó la funcionalidad LocalStorage para una mejor US/UX.
 
+También se agregó la funcionalidad de "bloqueo de agregado al carrito" si el stock de firestone es igual a 0.
+
 <img width="1042" height="654" alt="image" src="https://github.com/user-attachments/assets/8dfd413b-a2f8-4646-a3d2-399cc8a874dd" />
+
+<img width="972" height="433" alt="image" src="https://github.com/user-attachments/assets/888486b7-f75d-4d57-b202-1ce1c4e50d93" />
+
 
 ✅ **Autenticación de Usuarios**
 
