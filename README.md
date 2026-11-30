@@ -47,9 +47,11 @@
 
 <img width="963" height="480" alt="image" src="https://github.com/user-attachments/assets/98a827ca-ecbf-487f-81fc-8079c90954f9" />
 
-
 <img width="1049" height="544" alt="image" src="https://github.com/user-attachments/assets/3c597515-8f94-4b4e-a458-130aa6e50a86" />
 
+<img width="1006" height="455" alt="image" src="https://github.com/user-attachments/assets/b802ce86-0126-4ec4-8dc1-21201ba930ee" />
+
+<img width="955" height="407" alt="image" src="https://github.com/user-attachments/assets/0c568156-a74e-49dd-9a0d-e4ed03dc1672" />
 
 ### **CRUD de Cupones con Firebase-FireStore.**
 
