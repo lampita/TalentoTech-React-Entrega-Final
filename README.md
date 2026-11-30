@@ -20,7 +20,7 @@ Para utlizar: Tener instalado node.js y correr npm install en la carpeta del pro
 
 ✅ **Read de productos en Productos**, con ItemListContainer que muestra Todos los productos.
 
-👍 Implementado.
+👍 Implementado. También se puede ver la descripción de cada producto con un click sobre la tarjeta (ruteo dinámico). 
 
 ✅ **Formulario para Agregar productos nuevos o Editar productos existentes.**
 
