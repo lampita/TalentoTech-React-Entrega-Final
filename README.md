@@ -1,5 +1,5 @@
 #  **Proyecto Entrega Final Talento Tech. Simulación Front End e-commerce de venta de juegos para PS4. Tecnologías utilizadas: Node.js, React, Firestore, React-Bootstrap, React-Bootstrap-Icons, React-Tooltip.**
-
+### **Para utlizar: Tener instalado node.js y correr npm install en la carpeta del proyecto donde está guardado el archivo package.json. Luego de instaladas las dependencias, correr npm run dev (asegurarse de estar nuevamente en la carpeta raiz).**
 
 ## 📌 **Requerimiento #1: CRUD de productos con Firebase-FireStore. CRUD de Cupones.**
 
@@ -87,6 +87,8 @@
 👍 Implementado. 
 
 El carrito de compras es funcional. Permite la manipulación de las cantidades de productos (agregar cantidades, eliminar ítems o vaciar el carrito). Se implementaron Tooltips de ayuda para los botones. Calcula el monto total y el subtotal + el envío. En este caso se estableció arbitrariamente en "Gratis" para compras superiores a $20.000, caso contrario se suman $12.000 de Envío.
+
+Adicionalmente se implementó la funcionalidad LocalStorage para una mejor US/UX.
 
 <img width="1042" height="654" alt="image" src="https://github.com/user-attachments/assets/8dfd413b-a2f8-4646-a3d2-399cc8a874dd" />
 
