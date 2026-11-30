@@ -19,7 +19,9 @@ export function FormularioStockProducto({
           <label htmlFor="id">ID</label>
           <input
             id="id"
-            type="text"
+            min={0}
+            step={1}
+            type="number"
             name="id"
             value={datosForm.id}
             onChange={manejarCambio}
