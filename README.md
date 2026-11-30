@@ -1,16 +1,145 @@
-# React + Vite
+#  **Proyecto Entrega Final Talento Tech. Simulación Front End e-commerce de venta de juegos para PS4. Tecnologías utilizadas: Node.js, React, Firestore, React-Bootstrap, React-Bootstrap-Icons, React-Tooltip.**
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-Currently, two official plugins are available:
+## 📌 **Requerimiento #1: CRUD de productos con Firebase-FireStore. CRUD de Cupones.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Objetivo:** Permitir la administración completa del catálogo de productos mediante operaciones de creación, lectura, actualización y eliminación en React con Firebase.
 
-## React Compiler
+### **CRUD de productos con Firebase-FireStore.**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+✅ **Read de productos en Inicio**, por ej. Productos en Oferta, con ItemListContainer que aplica filtro por el campo “oferta: True“.
 
-## Expanding the Oxlint configuration
+👍 El Read se implementó en la page Productos, permitiendo el filtrado por diferentes opciones, incluyendo los productos de oferta. También selecciona por favorito marcados durante el scrolleo de los productos (útil para una "preselección"). Se implementó un buscador por palabras en los títulos disponibles.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+<img width="1258" height="775" alt="image" src="https://github.com/user-attachments/assets/c72b9901-5a2c-448b-9fb9-67cad2748075" />
+
+✅ **Read de productos en Productos**, con ItemListContainer que muestra Todos los productos.
+
+👍 Implementado.
+
+✅ **Formulario para Agregar productos nuevos o Editar productos existentes.**
+
+- No incluye [imgbb.com](http://imgbb.com) (opcional)
+- Usen URL de una imagen de la web (por ej. “http://…/imagen.webp”), o de una imagen local (por ej. “../../images/imagen.jpeg”)
+- Validaciones: por ej. nombre obligatorio, precio > 0, cantidad ≤ stock, etc.
+- Funcionalidad para editar
+
+👍 Implementado. Utiliza las validaciones del browser en los inputs y hay una segunda capa de validaciones básicas por seguridad. Se implementó imgBB para alojar las imágenes y obtener sus URLs. Permite Agregar nuevos productos y editarlos.
+
+✅ **Read en Lista de Productos**
+
+- Con los botones Editar y Eliminar, por cada producto.
+
+👍 Implementado.
+
+✅ **Delete de productos**
+
+- Eliminar productos existentes desde el Listado de Productos.
+
+👍 Implementado.
+
+✅ **Manejo de estados y errores**
+
+- Mostrar indicadores de carga (*spinners opcional*) mientras se obtienen los datos de la API.
+- Gestionar y mostrar mensajes de error al usuario si la comunicación con la API falla.
+
+👍 Implementado.
+
+<img width="963" height="480" alt="image" src="https://github.com/user-attachments/assets/98a827ca-ecbf-487f-81fc-8079c90954f9" />
+
+
+<img width="1049" height="544" alt="image" src="https://github.com/user-attachments/assets/3c597515-8f94-4b4e-a458-130aa6e50a86" />
+
+
+### **CRUD de Cupones con Firebase-FireStore.**
+
+✅ **Gestión de Cupones: Create y Delete.**
+
+- Ejercicio práctico de la Clase 10 del Aula Virtual
+
+👍 Implementado.
+
+<img width="936" height="612" alt="image" src="https://github.com/user-attachments/assets/1a9da0c4-dbdc-4833-8dfc-c8a4294651d6" />
+
+
+### **Read de Equipo con Firebase-FireStore.**
+
+✅ **Menú Nosotros que muestra el Equipo con un Read de Firestore**
+
+👍Implementado en el Footer.
+
+<img width="1106" height="481" alt="image" src="https://github.com/user-attachments/assets/5921faa8-9954-4548-ab3e-0e9f91e75b33" />
+
+
+## 📌 **Requerimiento #2: Gestión del carrito y Autenticación de usuarios**
+
+**Objetivo:** Implementar un carrito de compras funcional y restringir el acceso a secciones privadas mediante autenticación de usuarios.
+
+👍 Implementado.
+
+
+✅ **Carrito de Compras con Context API**
+
+- Implementar un **CarritoContext** que gestione los productos agregados.
+- Permitir **agregar** desde la card del producto, y **eliminar** producto en el carrito **y vaciar el carrito**.
+- Mantener el estado global con Context API.
+
+👍 Implementado. 
+
+El carrito de compras es funcional. Permite la manipulación de las cantidades de productos (agregar cantidades, eliminar ítems o vaciar el carrito). Se implementaron Tooltips de ayuda para los botones. Calcula el monto total y el subtotal + el envío. En este caso se estableció arbitrariamente en "Gratis" para compras superiores a $20.000, caso contrario se suman $12.000 de Envío.
+
+<img width="1042" height="654" alt="image" src="https://github.com/user-attachments/assets/8dfd413b-a2f8-4646-a3d2-399cc8a874dd" />
+
+✅ **Autenticación de Usuarios**
+
+- Crear un **AuthContext** para manejar el estado de autenticación (usuario logueado/no logueado).
+- Implementar un **formulario de login** y registro que se comunique con **Firebase Authentication.**
+- Proteger rutas como el panel de gestión o el perfil, permitiendo el acceso solo a usuarios autenticados.
+
+👍 Implementado.
+
+Se implementaron rutas protegidas para el acceso al control de Stocks de productos y para el control de Cupones. Se implementó 2 niveles de usuarios con distintos permisos. Usuario Admin: puede acceder al CRUD de Productos y el Usuario Boss accede al CRUD de Productos y Cupones. El Header cambia la disponibilidad de los botones de acceso dinámicamente de acuerdo al Usuario Logueado.
+
+<img width="1086" height="248" alt="image" src="https://github.com/user-attachments/assets/1c994ecc-38db-42c1-93c1-4d2885751511" />
+
+## 📌 **Requerimiento #3: Optimización de diseño y responsividad**
+
+**Objetivo:** Mejorar la apariencia y la accesibilidad del sitio.
+
+✅ **Diseño Responsivo**
+
+- Utilizar display flex, flex-wrap: wrap, como mínimo para que no se rompa el diseño.
+
+👍 Implementado. No exaustivo.
+
+## 📌 **Requerimiento #4: Preparación para el despliegue**
+
+**Objetivo:** Ajustar los últimos detalles para que la aplicación esté lista para ser publicada en un servidor.
+
+✅ **Pruebas de compatibilidad**
+
+- Verificar el correcto funcionamiento en los principales navegadores.
+- Revisar y optimizar el código para eliminar cualquier elemento innecesario o redundante.
+
+👍 Verificado para los dispositivos principales. No exaustivo.
+
+✅ **Documentación básica**
+
+- Incluir un archivo [README.md](http://README.md) detallado en el repositorio de GitHub, explicando cómo instalar y ejecutar el proyecto en un entorno local.
+
+👍 Implementado.
+
+**IMPORTANTE:
+ Esta entrega representa el cierre del proyecto y debe reflejar un producto funcional, bien estructurado y con una experiencia de usuario optimizada.**
+
+> **¡Éxitos en la presentación final! 🚀**
+
+# Forma de Entrega
+
+En el Espacio de Entrega del Aula Virtual:
+
+1. Link de Netlify o Vercel
+2. Link de Github
+3. Usuario Admin y clave, para poder ver Gestión de Productos y Cupones
+
+👍 Entregado.
