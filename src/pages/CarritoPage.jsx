@@ -28,7 +28,7 @@ export const CarritoPage = () => {
     return (
       <div className={styles.emptyContainer}>
         <img src={marioImg} alt="Carrito Vacío" className={styles.marioImage} />
-        <h2 className={styles.title}>Carrito vacío !</h2>
+        <h2>Carrito vacío !</h2>
 
         <button
           className={styles.goBackBtn}
@@ -45,11 +45,9 @@ export const CarritoPage = () => {
       <div>{procesandoPago && <Spinner />}</div>
       <div>
         {alerta && (
-          <>
-            <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
-              {alerta}
-            </Alert>
-          </>
+          <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
+            {alerta}
+          </Alert>
         )}
       </div>
 
@@ -129,7 +127,9 @@ export const CarritoPage = () => {
           </div>
           <div className={styles.summaryRow}>
             <span>Envío</span>
-            <span className={styles.freeShipping}>{totalPrice >20000 ? "Gratis": "$ 12.000" }</span>
+            <span className={styles.freeShipping}>
+              {totalPrice > 20000 ? "Gratis" : "$ 12.000"}
+            </span>
           </div>
 
           <div className={styles.divider}></div>
@@ -137,8 +137,9 @@ export const CarritoPage = () => {
           <div className={styles.totalRow}>
             <span>Total General:</span>
             <span className={styles.totalAmount}>
-              {totalPrice >20000 ? totalPrice.toLocaleString("es-AR"): totalPrice + 12000}
-              
+              {totalPrice > 20000
+                ? totalPrice.toLocaleString("es-AR")
+                : totalPrice + 12000}
             </span>
           </div>
 

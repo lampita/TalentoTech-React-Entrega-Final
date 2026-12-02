@@ -12,7 +12,7 @@ export const Item = ({ game }) => {
   const [isAdding, setIsAdding] = useState(false);
 
   const isFavorite = favoritos.includes(id);
-  
+
   const sinStock = !stock || Number(stock) <= 0;
 
   const handleAddToCart = () => {
@@ -31,7 +31,7 @@ export const Item = ({ game }) => {
       <Link to={`/producto/${id}`} className={styles.gameImageLink}>
         <div className={styles.gameImageContainer}>
           <img src={image} alt={title} className={styles.gameImage} />
-          
+
           {sinStock && <span className={styles.badgeSinStock}>Sin Stock</span>}
         </div>
       </Link>
@@ -65,8 +65,8 @@ export const Item = ({ game }) => {
 
           <button
             className={`${styles.addToCartBtn} ${
-              isAdding || sinStock ? styles.btnDisabled : ""
-            } ${sinStock ? styles.btnSinStock : ""}`}
+              sinStock ? styles.btnSinStock : ""
+            }`}
             onClick={handleAddToCart}
             disabled={isAdding || sinStock}
           >

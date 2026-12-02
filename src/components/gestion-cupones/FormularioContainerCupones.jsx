@@ -59,7 +59,7 @@ export function FormularioContainerCupones({ recargarCupones }) {
 
       setAlerta("¡Cupón agregado con éxito!");
       setTimeout(() => setAlerta(null), 2000);
-      
+
       setDatosForm(estadoInicial);
 
       if (recargarCupones) {
@@ -89,18 +89,20 @@ export function FormularioContainerCupones({ recargarCupones }) {
     );
   }
 
-  return (<>
-        <div>
+  return (
+    <>
+      <div>
         {alerta && (
           <Alert variant="danger" dismissible onClose={() => setAlerta(null)}>
             {alerta}
           </Alert>
         )}
       </div>
-    <FormularioCupones
-      datosForm={datosForm}
-      manejarCambio={manejarCambio}
-      manejarEnvio={manejarEnvio}
-    /></>
+      <FormularioCupones
+        datosForm={datosForm}
+        manejarCambio={manejarCambio}
+        manejarEnvio={manejarEnvio}
+      />
+    </>
   );
 }

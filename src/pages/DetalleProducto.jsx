@@ -5,9 +5,7 @@ import { db } from "../firestore/config";
 import { IconoEstrellaRellena } from "../components/icons/IconoEstrellaRellena";
 import { IconoEstrellaVacia } from "../components/icons/IconoEstrellaVacia";
 import { Spinner } from "../components/spinner/Spinner";
-
 import { useCart } from "../context/CartContext";
-
 import styles from "./DetalleProducto.module.css";
 
 export const DetalleProducto = () => {
@@ -23,11 +21,10 @@ export const DetalleProducto = () => {
   const [isAdding, setIsAdding] = useState(false);
   const isFavorite = favoritos.includes(id);
 
-  // Verificamos si no hay stock (usamos ?. porque producto inicia en null)
   const sinStock = !producto?.stock || Number(producto.stock) <= 0;
 
   const handleAddToCart = () => {
-    if (sinStock) return; // Bloqueo de seguridad
+    if (sinStock) return;
 
     setIsAdding(true);
     addToCart(producto);
@@ -104,8 +101,8 @@ export const DetalleProducto = () => {
         <span className={styles.subtitleContainer}>
           <button
             className={`${styles.addToCartBtn} ${
-              isAdding || sinStock ? styles.btnDisabled : ""
-            } ${sinStock ? styles.btnSinStock : ""}`}
+              sinStock ? styles.btnSinStock : ""
+            }`}
             onClick={handleAddToCart}
             disabled={isAdding || sinStock}
           >
@@ -113,7 +110,7 @@ export const DetalleProducto = () => {
           </button>
 
           <button
-            className={`${styles.favoriteBtn}`}
+            className={styles.favoriteBtn}
             onClick={() => toggleFavorito(id)}
             data-tooltip-id="estrella-tooltip"
             data-tooltip-content={

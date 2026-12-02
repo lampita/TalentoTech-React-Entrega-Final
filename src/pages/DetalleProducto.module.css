@@ -18,6 +18,7 @@
 }
 
 .imageWrapper {
+  position: relative;
   width: 160px;
   aspect-ratio: 3 / 4;
   border-radius: 10px;
@@ -88,6 +89,7 @@
   padding: 40px;
   font-size: 1.1rem;
 }
+
 .gameDescription {
   background-color: var(--bg-main);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -96,7 +98,6 @@
   margin-top: 20px;
   width: 100%;
   box-sizing: border-box;
-
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.95rem;
   line-height: 1.6;
@@ -120,9 +121,11 @@
     transform 0.25s ease,
     background-color 0.2s ease;
 }
+
 .addToCartBtn:hover {
   background-color: #dc2626;
 }
+
 .addToCartBtn:active {
   transform: scale(0.95);
 }
@@ -143,22 +146,17 @@
 
 .titleContainer {
   display: flex;
-  
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
   margin: 6px 10px 14px 10px;
 }
+
 .subtitleContainer {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  
-}
-/* Asegura que el badge se posicione sobre la imagen */
-.imageWrapper {
-  position: relative;
 }
 
 .imageSinStock {

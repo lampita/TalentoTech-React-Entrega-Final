@@ -44,7 +44,6 @@
   color: var(--text-muted);
   position: absolute;
   right: 4px;
-
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
@@ -72,7 +71,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px; 
+  gap: 8px;
 }
 
 .favFilter.active {
@@ -80,13 +79,6 @@
   border-color: #f59e0b !important;
   color: #ffffff !important;
   box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
-}
-
-.filterStarIcon {
-  width: 22px;
-  height: 22px;
-  display: inline-block;
-  vertical-align: middle;
 }
 
 .searchActiveContainer {

@@ -76,7 +76,7 @@ export function ItemListContainer({ Mensaje }) {
   };
 
   return (
-    <div className={styles.container}>
+    <div>
       <h2>{Mensaje}</h2>
 
       <div className={styles.filterBar}>
@@ -178,7 +178,7 @@ export function ItemListContainer({ Mensaje }) {
       {productosFiltrados.length > 0 ? (
         <ItemList productos={productosFiltrados} />
       ) : (
-        <p className={styles.noResults}>
+        <p>
           No se encontraron juegos que coincidan con la búsqueda o filtros.
         </p>
       )}

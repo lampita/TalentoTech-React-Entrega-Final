@@ -1,10 +1,10 @@
-#  **Proyecto Talento Tech Entrega Final. 
+#  **Proyecto Talento Tech Entrega Final.** 
 
-Simulación Front End e-commerce de venta de juegos para PS4. 
+Front End utilizando React. Simulacion de un e-commerce de venta de juegos para PS4. 
 
 Tecnologías empleadas: Node.js, React, Firestore, React-Bootstrap, React-Bootstrap-Icons, React-Tooltip.
 
-Para utlizar: Tener instalado node.js y correr npm install en la carpeta del proyecto (donde está guardado el archivo package.json). Luego de instaladas las dependencias, correr npm run dev (asegurarse de estar nuevamente en la carpeta raiz).
+Para utlizar: Tener instalado node.js y correr npm install en la carpeta del proyecto (donde está guardado el archivo package.json). Luego de instaladas las dependencias, correr npm run dev (asegurarse de estar nuevamente en la carpeta raiz). Para acceder a las funciones administrativas es necesario contar con un storage en Firebase Firestore, una API-KEY em imgBB (renombrar .env.example por .env y pegar la KEY obtenida durante el registro).
 
 ## 📌 **Requerimiento #1: CRUD de productos con Firebase-FireStore. CRUD de Cupones.**
 
@@ -14,41 +14,50 @@ Para utlizar: Tener instalado node.js y correr npm install en la carpeta del pro
 
 ✅ **Read de productos en Inicio**, por ej. Productos en Oferta, con ItemListContainer que aplica filtro por el campo “oferta: True“.
 
-👍 El Read se implementó en la page Productos, permitiendo el filtrado por diferentes opciones, incluyendo los productos de oferta. También selecciona por favorito marcados durante el scrolleo de los productos (útil para una "preselección"). Se implementó un buscador por palabras en los títulos disponibles.
+👍 **El Read se implementó en la page Productos.** 
+
+**Permite el filtrado por diferentes opciones, incluyendo los productos en oferta. También selecciona los marcados como favoritos durante el scrolleo de  productos (útil para una "preselección").**
+
+**Se implementó un buscador por palabras clave en los títulos disponibles.**
 
 <img width="1258" height="775" alt="image" src="https://github.com/user-attachments/assets/c72b9901-5a2c-448b-9fb9-67cad2748075" />
 
 ✅ **Read de productos en Productos**, con ItemListContainer que muestra Todos los productos.
 
-👍 Implementado. También se puede ver la descripción de cada producto con un click sobre la tarjeta (ruteo dinámico). 
+👍 **Implementado.** 
+
+**También se puede ver la descripción de cada producto con un click sobre la tarjeta (ruteo dinámico).** 
 
 ✅ **Formulario para Agregar productos nuevos o Editar productos existentes.**
 
 - No incluye [imgbb.com](http://imgbb.com) (opcional)
-- Usen URL de una imagen de la web (por ej. “http://…/imagen.webp”), o de una imagen local (por ej. “../../images/imagen.jpeg”)
 - Validaciones: por ej. nombre obligatorio, precio > 0, cantidad ≤ stock, etc.
 - Funcionalidad para editar
 
-👍 Implementado. Utiliza las validaciones del browser en los inputs y hay una segunda capa de validaciones básicas por seguridad. Se implementó imgBB para alojar las imágenes y obtener sus URLs. Permite Agregar nuevos productos y editarlos.
+👍 **Implementado.** 
+
+**Utiliza las validaciones del browser en los inputs y hay una segunda capa de validaciones básicas por seguridad.** 
+
+**Se implementó imgBB para alojar las imágenes y obtener sus URLs. Permite Agregar nuevos productos y editarlos.**
 
 ✅ **Read en Lista de Productos**
 
 - Con los botones Editar y Eliminar, por cada producto.
 
-👍 Implementado.
+👍 **Implementado.**
 
 ✅ **Delete de productos**
 
 - Eliminar productos existentes desde el Listado de Productos.
 
-👍 Implementado.
+👍 **Implementado.**
 
 ✅ **Manejo de estados y errores**
 
 - Mostrar indicadores de carga (*spinners opcional*) mientras se obtienen los datos de la API.
 - Gestionar y mostrar mensajes de error al usuario si la comunicación con la API falla.
 
-👍 Implementado.
+👍 **Implementado.**
 
 <img width="963" height="480" alt="image" src="https://github.com/user-attachments/assets/98a827ca-ecbf-487f-81fc-8079c90954f9" />
 
@@ -64,7 +73,7 @@ Para utlizar: Tener instalado node.js y correr npm install en la carpeta del pro
 
 - Ejercicio práctico de la Clase 10 del Aula Virtual
 
-👍 Implementado.
+👍 **Implementado.**
 
 <img width="936" height="612" alt="image" src="https://github.com/user-attachments/assets/1a9da0c4-dbdc-4833-8dfc-c8a4294651d6" />
 
@@ -73,7 +82,7 @@ Para utlizar: Tener instalado node.js y correr npm install en la carpeta del pro
 
 ✅ **Menú Nosotros que muestra el Equipo con un Read de Firestore**
 
-👍Implementado en el Footer.
+👍**Implementado. En el Footer.**
 
 <img width="1106" height="481" alt="image" src="https://github.com/user-attachments/assets/5921faa8-9954-4548-ab3e-0e9f91e75b33" />
 
@@ -82,7 +91,7 @@ Para utlizar: Tener instalado node.js y correr npm install en la carpeta del pro
 
 **Objetivo:** Implementar un carrito de compras funcional y restringir el acceso a secciones privadas mediante autenticación de usuarios.
 
-👍 Implementado.
+👍 **Implementado.**
 
 
 ✅ **Carrito de Compras con Context API**
@@ -91,13 +100,21 @@ Para utlizar: Tener instalado node.js y correr npm install en la carpeta del pro
 - Permitir **agregar** desde la card del producto, y **eliminar** producto en el carrito **y vaciar el carrito**.
 - Mantener el estado global con Context API.
 
-👍 Implementado. 
+👍 **Implementado.** 
 
-El carrito de compras es funcional. Permite la manipulación de las cantidades de productos (agregar cantidades, eliminar ítems o vaciar el carrito). Se implementaron Tooltips de ayuda para los botones. Calcula el monto total y el subtotal + el envío. En este caso se estableció arbitrariamente en "Gratis" para compras superiores a $20.000, caso contrario se suman $12.000 de Envío.
+**El carrito de compras es funcional.** 
 
-Adicionalmente se implementó la funcionalidad LocalStorage para una mejor US/UX.
+**Permite la manipulación de las cantidades de productos (agregar cantidades, eliminar ítems o vaciar el carrito).** 
 
-También se agregó la funcionalidad de "bloqueo de agregado al carrito" si el stock de firestone es igual a 0.
+**Se implementaron Tooltips de ayuda para los botones.**
+
+**Calcula el monto total a partir del subtotal + el costo del envío.**
+
+ **En este caso se estableció arbitrariamente en "Gratis" para compras superiores a $20.000, caso contrario se suman $12.000 de Envío.**
+
+**Adicionalmente se implementó la funcionalidad LocalStorage para una mejor US/UX.**
+
+**También se agregó la funcionalidad de "bloqueo de agregado al carrito" si el stock de firestone es igual a 0.**
 
 <img width="1042" height="654" alt="image" src="https://github.com/user-attachments/assets/8dfd413b-a2f8-4646-a3d2-399cc8a874dd" />
 
@@ -110,9 +127,13 @@ También se agregó la funcionalidad de "bloqueo de agregado al carrito" si el s
 - Implementar un **formulario de login** y registro que se comunique con **Firebase Authentication.**
 - Proteger rutas como el panel de gestión o el perfil, permitiendo el acceso solo a usuarios autenticados.
 
-👍 Implementado.
+👍 **Implementado.**
 
-Se implementaron rutas protegidas para el acceso al control de Stocks de productos y para el control de Cupones. Se implementó 2 niveles de usuarios con distintos permisos. Usuario Admin: puede acceder al CRUD de Productos y el Usuario Boss accede al CRUD de Productos y Cupones. El Header cambia la disponibilidad de los botones de acceso dinámicamente de acuerdo al Usuario Logueado.
+**Se implementaron rutas protegidas para el acceso al control de Stocks de productos y para el control de Cupones. Se implementaron 2 niveles de usuarios con distintos permisos.**
+
+**Usuario Admin: puede acceder al CRUD de Productos y el Usuario: Boss accede al CRUD de Productos y al de Cupones.**
+
+**El Header cambia dinámicamente la disponibilidad de los botones de acceso,  de acuerdo al Usuario Logueado.**
 
 <img width="1086" height="248" alt="image" src="https://github.com/user-attachments/assets/1c994ecc-38db-42c1-93c1-4d2885751511" />
 
@@ -124,7 +145,8 @@ Se implementaron rutas protegidas para el acceso al control de Stocks de product
 
 - Utilizar display flex, flex-wrap: wrap, como mínimo para que no se rompa el diseño.
 
-👍 Implementado. No exaustivo.
+👍 **Implementado.** 
+**No exaustivo (Testeado en DEVTools y en dispositivos fisicos: PC, iPhone12 y GalaxyTab S9).**
 
 ## 📌 **Requerimiento #4: Preparación para el despliegue**
 
@@ -135,13 +157,13 @@ Se implementaron rutas protegidas para el acceso al control de Stocks de product
 - Verificar el correcto funcionamiento en los principales navegadores.
 - Revisar y optimizar el código para eliminar cualquier elemento innecesario o redundante.
 
-👍 Verificado para los dispositivos principales. No exaustivo.
+👍 **Verificado para los browsers principales. No exaustivo. (https://www.browserstack.com/)**
 
 ✅ **Documentación básica**
 
 - Incluir un archivo [README.md](http://README.md) detallado en el repositorio de GitHub, explicando cómo instalar y ejecutar el proyecto en un entorno local.
 
-👍 Implementado.
+👍 **Implementado.**
 
 **IMPORTANTE:
  Esta entrega representa el cierre del proyecto y debe reflejar un producto funcional, bien estructurado y con una experiencia de usuario optimizada.**
@@ -156,4 +178,4 @@ En el Espacio de Entrega del Aula Virtual:
 2. Link de Github
 3. Usuario Admin y clave, para poder ver Gestión de Productos y Cupones
 
-👍 Entregado.
+👍 **Entregado.**

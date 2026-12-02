@@ -47,7 +47,9 @@ export const AuthProvider = ({ children }) => {
           const userDocRef = doc(db, "usuarios", currentUser.uid);
           const userDocSnap = await getDoc(userDocRef);
 
-          const userRol = userDocSnap.exists() ? userDocSnap.data().rol : "user";
+          const userRol = userDocSnap.exists()
+            ? userDocSnap.data().rol
+            : "user";
 
           setRol(userRol);
           setUser({ ...currentUser, rol: userRol });

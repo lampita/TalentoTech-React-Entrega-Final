@@ -12,7 +12,6 @@ const ProtectedRoute = ({ children, rolesPermitidos }) => {
     return <Navigate to="/login" replace />;
   }
 
-  
   if (rolesPermitidos && !rolesPermitidos.includes(user.rol)) {
     return <Navigate to="/" replace />;
   }

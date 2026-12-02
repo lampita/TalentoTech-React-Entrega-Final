@@ -34,7 +34,7 @@ const GestionCupones = () => {
         ...documento.data(),
         id: documento.id,
       }));
-
+      lista.sort((a, b) => a.vencimiento.localeCompare(b.vencimiento));
       setCupones(lista);
     } catch (error) {
       console.error("Error al obtener cupones:", error);

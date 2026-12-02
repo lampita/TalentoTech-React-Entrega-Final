@@ -40,7 +40,6 @@ export const Header = () => {
 
             {user?.rol === "boss" && (
               <>
-                {" "}
                 <li>
                   <NavLink
                     to="/gestion"
@@ -68,21 +67,18 @@ export const Header = () => {
               </>
             )}
             {user?.rol === "admin" && (
-              <>
-                {" "}
-                <li>
-                  <NavLink
-                    to="/gestion"
-                    className={({ isActive }) =>
-                      `${styles.navLink} ${styles.adminLink} ${
-                        isActive ? styles.active : ""
-                      }`
-                    }
-                  >
-                    Stock
-                  </NavLink>
-                </li>
-              </>
+              <li>
+                <NavLink
+                  to="/gestion"
+                  className={({ isActive }) =>
+                    `${styles.navLink} ${styles.adminLink} ${
+                      isActive ? styles.active : ""
+                    }`
+                  }
+                >
+                  Stock
+                </NavLink>
+              </li>
             )}
           </ul>
         </nav>
@@ -90,10 +86,11 @@ export const Header = () => {
         <div className={styles.accionesDerecha}>
           {user ? (
             <div className={styles.userBadge}>
-              
-                             
-              <span className={styles.userEmail} data-tooltip-id="mail-tooltip"
-                  data-tooltip-content={user.email}>
+              <span
+                className={styles.userEmail}
+                data-tooltip-id="mail-tooltip"
+                data-tooltip-content={user.email}
+              >
                 👤 {user.email.split("@")[0]}
               </span>
               <button
@@ -116,7 +113,7 @@ export const Header = () => {
           </NavLink>
         </div>
       </div>
-            <Tooltip
+      <Tooltip
         id="mail-tooltip"
         place="bottom"
         style={{

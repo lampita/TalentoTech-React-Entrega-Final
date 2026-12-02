@@ -7,19 +7,11 @@
   width: 280px;
   height: auto;
   margin-bottom: 20px;
-  filter: drop-shadow(
-    0 0 15px rgba(220, 38, 38, 0.3)
-  );
+  filter: drop-shadow(0 0 15px rgba(220, 38, 38, 0.3));
 }
 
 .cartPageContainer {
   width: 100%;
-}
-
-.pageTitle {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.75rem;
-  margin-bottom: 30px;
 }
 
 .cartContent {
@@ -92,7 +84,6 @@
 
 .dpadContainer {
   display: grid;
-
   grid-template-columns: repeat(3, 34px);
   grid-template-rows: repeat(3, 34px);
   gap: 2px;

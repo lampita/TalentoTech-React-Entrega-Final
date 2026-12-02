@@ -20,6 +20,7 @@
 }
 
 .gameImageContainer {
+  position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
@@ -129,16 +130,10 @@
   cursor: pointer;
 }
 
-.gameImageContainer {
-  position: relative;
-}
-
-
 .cardSinStock .gameImage {
   filter: grayscale(70%);
   opacity: 0.7;
 }
-
 
 .badgeSinStock {
   position: absolute;
@@ -153,7 +148,6 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
-
 
 .btnSinStock,
 .addToCartBtn:disabled {

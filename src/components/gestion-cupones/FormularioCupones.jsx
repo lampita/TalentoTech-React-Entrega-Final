@@ -10,7 +10,7 @@ export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
   });
 
   const actualizarEstilo = (porcentaje) => {
-    if (porcentaje <=0) {
+    if (porcentaje <= 0) {
       setEstiloPorMonto({ fondo: "#A9A9A9", texto: "#FFFFFF" });
     }
     if (porcentaje >= 20) {
@@ -79,7 +79,7 @@ export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
         <input
           id="descripcion"
           type="text"
-          placeholder="Ej: Descuento Segunda Producto"
+          placeholder="Ej: Descuento Segundo Producto"
           name="descripcion"
           value={datosForm.descripcion}
           onChange={manejarCambio}

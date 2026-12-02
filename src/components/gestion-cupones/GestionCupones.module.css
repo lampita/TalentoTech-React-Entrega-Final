@@ -127,34 +127,9 @@
   text-overflow: ellipsis;
 }
 
-.descripcionCorta {
-  margin: 0;
-  font-size: 0.82rem;
-  color: #9ca3af;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.metaDatos {
-  display: flex;
-  gap: 1.25rem;
-  font-size: 0.85rem;
-  margin-top: 0.15rem;
-}
-
 .precio {
   color: #38bdf8;
   font-weight: 700;
-}
-
-.stock {
-  color: #cbd5e1;
-}
-
-.stockBajo {
-  color: #f87171;
-  font-weight: 600;
 }
 
 .acciones {
@@ -162,7 +137,6 @@
   gap: 0.5rem;
   flex-shrink: 0;
 }
-
 
 .btnEliminar {
   padding: 0.45rem 0.85rem;
@@ -172,12 +146,6 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-
-
-
-.btnEliminar {
   background-color: transparent;
   color: #f87171;
   border: 1px solid #dc2626;

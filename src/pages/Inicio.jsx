@@ -3,18 +3,17 @@ import styles from "./Inicio.module.css";
 export const Inicio = () => {
   const juegosImgs = [
     "/images/landing/pic_01.webp",
-    "/images/landing/pic_02.jpg",
-    "/images/landing/pic_03.jpg",
-    "/images/landing/pic_04.jpg",
-    "/images/landing/pic_21.jpg",
+    "/images/landing/pic_02.webp",
+    "/images/landing/pic_03.webp",
+    "/images/landing/pic_04.webp",
+    "/images/landing/pic_21.webp",
   ];
 
   const accesoriosImgs = [
     "/images/landing/pic_15.avif",
     "/images/landing/pic_16.avif",
-    "/images/landing/pic_19.jpg",
-    
-    "/images/landing/pic_07.jpg",
+    "/images/landing/pic_19.webp",
+    "/images/landing/pic_07.webp",
   ];
 
   return (
@@ -25,7 +24,6 @@ export const Inicio = () => {
           alt="Banner principal PS4Store"
           className={styles.heroImage}
         />
-        <div className={styles.heroOverlay}></div>
 
         <div className={styles.heroLogo}>
           PS4<span>Store</span>
@@ -44,10 +42,10 @@ export const Inicio = () => {
         </div>
 
         <div className={styles.textHalf}>
-          <h2 className="display-6 fw-bold mb-3">Universo de juegos </h2>
+          <h2 className="display-6 fw-bold mb-3">Universo de juegos</h2>
           <p className="lead text-muted">
-            Descubre nuestra selección. Un surtido completo de
-            géneros para todas las edades y estados de ánimos.
+            Descubre nuestra selección. Un surtido completo de géneros para
+            todas las edades y estados de ánimos.
           </p>
         </div>
       </section>
