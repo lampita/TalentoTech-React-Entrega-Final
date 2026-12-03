@@ -15,8 +15,8 @@ const estadoInicial = {
 export function FormularioContainerCupones({ recargarCupones }) {
   const [datosForm, setDatosForm] = useState(estadoInicial);
   const [cargando, setCargando] = useState(false);
-
   const [alerta, setAlerta] = useState(null);
+
   const manejarCambio = (evento) => {
     const { name, value } = evento.target;
     setDatosForm((prev) => ({
@@ -25,35 +25,30 @@ export function FormularioContainerCupones({ recargarCupones }) {
     }));
   };
 
-  const manejarEnvio = async (evento, codigoFinal) => {
+  const manejarEnvio = async (evento, codigoFinal, datosSanitizados) => {
     evento.preventDefault();
 
-    const codigoLimpio = String(codigoFinal || "").trim();
-
-    if (!codigoLimpio) {
-      setAlerta("Por favor, ingresá un código válido para el cupón.");
-      setTimeout(() => setAlerta(null), 2000);
-
-      return;
-    }
+    const cuponCompleto = datosSanitizados || {
+      codigo: String(codigoFinal || "")
+        .trim()
+        .toUpperCase(),
+      descripcion: datosForm.descripcion.trim(),
+      descuento: Number(datosForm.descuento),
+      vencimiento: datosForm.vencimiento,
+    };
 
     setCargando(true);
     try {
-      const cuponRef = doc(db, "cupones", codigoLimpio);
+      const cuponRef = doc(db, "cupones", cuponCompleto.codigo);
 
       const docSnap = await getDoc(cuponRef);
       if (docSnap.exists()) {
-        setAlerta(`El cupón "${codigoLimpio}" ya existe. Intentá nuevamente.`);
+        setAlerta(
+          `El cupón "${cuponCompleto.codigo}" ya existe. Intentá nuevamente.`,
+        );
         setTimeout(() => setAlerta(null), 2000);
         return;
       }
-
-      const cuponCompleto = {
-        codigo: codigoLimpio,
-        descripcion: datosForm.descripcion.trim(),
-        descuento: Number(datosForm.descuento),
-        vencimiento: datosForm.vencimiento,
-      };
 
       await setDoc(cuponRef, cuponCompleto);
 
@@ -67,7 +62,8 @@ export function FormularioContainerCupones({ recargarCupones }) {
       }
     } catch (error) {
       console.error("Error al guardar el cupón:", error);
-      alert("Hubo un error al guardar el cupón.");
+      setAlerta("Hubo un error al guardar el cupón.");
+      setTimeout(() => setAlerta(null), 2000);
     } finally {
       setCargando(false);
     }

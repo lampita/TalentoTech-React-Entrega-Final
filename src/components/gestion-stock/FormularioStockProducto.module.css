@@ -55,7 +55,9 @@
   color: #ffffff;
   font-size: 0.9rem;
   font-family: inherit;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .campo textarea {
@@ -165,4 +167,20 @@
 .btnCancelar:hover {
   background-color: #1e293b;
   color: #ffffff;
+}
+
+.errorText {
+  color: #f87171;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-top: 0.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.inputError {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
 }

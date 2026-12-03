@@ -1,33 +1,47 @@
 import styles from "./FormularioCupones.module.css";
 import { Cupon } from "../cupon/Cupon";
 import { useState } from "react";
+import { validarFormularioCupon } from "../form-validaciones/FormValidaciones";
 
 export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
   const [porcentaje, setPorcentaje] = useState("");
+  const [errores, setErrores] = useState({});
   const [estiloPorMonto, setEstiloPorMonto] = useState({
     fondo: "#A9A9A9",
     texto: "#FFFFFF",
   });
 
-  const actualizarEstilo = (porcentaje) => {
-    if (porcentaje <= 0) {
+  const actualizarEstilo = (valor) => {
+    const num = Number(valor);
+    if (!valor || num <= 0) {
       setEstiloPorMonto({ fondo: "#A9A9A9", texto: "#FFFFFF" });
-    }
-    if (porcentaje >= 20) {
+    } else if (num >= 20) {
       setEstiloPorMonto({ fondo: "#D4AF37", texto: "#2C2208" });
-    } else if (porcentaje >= 10) {
+    } else if (num >= 10) {
       setEstiloPorMonto({ fondo: "#FF4757", texto: "#FFFFFF" });
-    } else if (porcentaje > 0) {
+    } else {
       setEstiloPorMonto({ fondo: "#9C6F44", texto: "#FFFFFF" });
     }
+  };
+
+  const handleInputChange = (e) => {
+    const { name } = e.target;
+    if (errores[name]) {
+      setErrores((prev) => ({ ...prev, [name]: undefined }));
+    }
+    manejarCambio(e);
   };
 
   const handleDescuento = (e) => {
     const nuevoValor = e.target.value;
     setPorcentaje(nuevoValor);
+    if (errores.descuento) {
+      setErrores((prev) => ({ ...prev, descuento: undefined }));
+    }
     manejarCambio(e);
     actualizarEstilo(nuevoValor);
   };
+
   const generarCodigoUnico = () => {
     return Date.now().toString(36).slice(-6).toUpperCase();
   };
@@ -36,15 +50,27 @@ export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
   const onSubmitLocal = (e) => {
     e.preventDefault();
 
-    const codigoFinal = `${codigoUnico}-${datosForm.codigo.trim().toUpperCase()}`;
+    const {
+      esValido,
+      errores: nuevosErrores,
+      datosSanitizados,
+    } = validarFormularioCupon(datosForm, codigoUnico);
 
-    manejarEnvio(e, codigoFinal);
+    if (!esValido) {
+      setErrores(nuevosErrores);
+      return;
+    }
+
+    setErrores({});
+    manejarEnvio(e, datosSanitizados.codigo, datosSanitizados);
 
     setCodigoUnico(generarCodigoUnico());
+    setPorcentaje("");
+    actualizarEstilo("");
   };
 
   return (
-    <form className={styles.formulario} onSubmit={onSubmitLocal}>
+    <form className={styles.formulario} onSubmit={onSubmitLocal} noValidate>
       <h3 className={styles.tituloForm}>Agregar Nuevo Cupon</h3>
 
       <div className={styles.filaDoble}>
@@ -68,9 +94,12 @@ export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
             name="codigo"
             placeholder="Ej: NAVIDAD"
             value={datosForm.codigo}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
             required
           />
+          {errores.codigo && (
+            <span className={styles.errorText}>{errores.codigo}</span>
+          )}
         </div>
       </div>
 
@@ -82,9 +111,12 @@ export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
           placeholder="Ej: Descuento Segundo Producto"
           name="descripcion"
           value={datosForm.descripcion}
-          onChange={manejarCambio}
+          onChange={handleInputChange}
           required
         />
+        {errores.descripcion && (
+          <span className={styles.errorText}>{errores.descripcion}</span>
+        )}
       </div>
 
       <div className={styles.campo}>
@@ -103,12 +135,16 @@ export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
             id="descuento"
             type="number"
             min={0}
+            max={100}
             step="0.1"
             name="descuento"
             value={datosForm.descuento}
             onChange={handleDescuento}
             required
           />
+          {errores.descuento && (
+            <span className={styles.errorText}>{errores.descuento}</span>
+          )}
         </div>
 
         <div className={styles.campo}>
@@ -119,9 +155,12 @@ export function FormularioCupones({ datosForm, manejarCambio, manejarEnvio }) {
             min={new Date().toISOString().split("T")[0]}
             name="vencimiento"
             value={datosForm.vencimiento}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
             required
           />
+          {errores.vencimiento && (
+            <span className={styles.errorText}>{errores.vencimiento}</span>
+          )}
         </div>
       </div>
 

@@ -74,38 +74,24 @@ export function FormularioStockContainer({
     return datos.data.url;
   };
 
-  const manejarEnvio = async (evento) => {
+  const manejarEnvio = async (evento, datosSanitizados) => {
     evento.preventDefault();
-    const idLimpio = String(datosForm.id).trim();
+    const datosFinales = datosSanitizados || datosForm;
+    const idLimpio = datosFinales.id;
 
-    if (!idLimpio) {
-      setAlerta("Por favor, ingresá un ID válido para el producto.");
-      setTimeout(() => setAlerta(null), 2000);
-      return;
-    }
-
-    if (!modoEdicion && !imagenFile) {
-      setAlerta("Por favor, selecciona una imagen para el producto.");
-      setTimeout(() => setAlerta(null), 2000);
-      return;
-    }
     setCargando(true);
     try {
       const productoRef = doc(db, "productos", idLimpio);
 
       if (modoEdicion) {
-        let urlImagenFinal = datosForm.image;
+        let urlImagenFinal = datosFinales.image;
 
         if (imagenFile) {
           urlImagenFinal = await subirImagenImgbb(imagenFile);
         }
 
         const datosActualizados = {
-          ...datosForm,
-          id: idLimpio,
-          price: Number(datosForm.price),
-          stock: Number(datosForm.stock),
-          stars: Number(datosForm.stars),
+          ...datosFinales,
           image: urlImagenFinal,
         };
 
@@ -119,18 +105,13 @@ export function FormularioStockContainer({
         if (docSnap.exists()) {
           setAlerta(`El ID "${idLimpio}" ya está en uso. Elegí otro.`);
           setTimeout(() => setAlerta(null), 2000);
-
           return;
         }
 
         const urlImagenNueva = await subirImagenImgbb(imagenFile);
 
         const productoCompleto = {
-          ...datosForm,
-          id: idLimpio,
-          price: Number(datosForm.price),
-          stock: Number(datosForm.stock),
-          stars: Number(datosForm.stars),
+          ...datosFinales,
           image: urlImagenNueva,
         };
 
@@ -151,6 +132,7 @@ export function FormularioStockContainer({
       setCargando(false);
     }
   };
+
   if (cargando) {
     return (
       <div

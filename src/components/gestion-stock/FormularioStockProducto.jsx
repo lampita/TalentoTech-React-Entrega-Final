@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+import { validarFormularioProducto } from "../form-validaciones/FormValidaciones";
 import styles from "./FormularioStockProducto.module.css";
 
 export function FormularioStockProducto({
@@ -8,8 +10,56 @@ export function FormularioStockProducto({
   modoEdicion,
   cancelarEdicion,
 }) {
+  const [errores, setErrores] = useState({});
+  const [archivoSeleccionado, setArchivoSeleccionado] = useState(null);
+
+  useEffect(() => {
+    setErrores({});
+    setArchivoSeleccionado(null);
+  }, [modoEdicion, datosForm.id]);
+
+  const handleInputChange = (e) => {
+    const { name } = e.target;
+    if (errores[name]) {
+      setErrores((prev) => ({ ...prev, [name]: undefined }));
+    }
+    manejarCambio(e);
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    setArchivoSeleccionado(file);
+    if (errores.image) {
+      setErrores((prev) => ({ ...prev, image: undefined }));
+    }
+    manejarCambioImagen(e);
+  };
+
+  const handleSubmitValidado = (e) => {
+    e.preventDefault();
+
+    const {
+      esValido,
+      errores: nuevosErrores,
+      datosSanitizados,
+    } = validarFormularioProducto(datosForm, modoEdicion, archivoSeleccionado);
+
+    if (!esValido) {
+      setErrores(nuevosErrores);
+      return;
+    }
+
+    setErrores({});
+
+    manejarEnvio(e, datosSanitizados);
+  };
+
   return (
-    <form className={styles.formulario} onSubmit={manejarEnvio}>
+    <form
+      className={styles.formulario}
+      onSubmit={handleSubmitValidado}
+      noValidate
+    >
       <h3 className={styles.tituloForm}>
         {modoEdicion ? "Editar Producto" : "Agregar Nuevo Producto"}
       </h3>
@@ -24,10 +74,11 @@ export function FormularioStockProducto({
             type="number"
             name="id"
             value={datosForm.id}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
             disabled={modoEdicion}
             required
           />
+          {errores.id && <span className={styles.errorText}>{errores.id}</span>}
         </div>
 
         <div className={styles.campo}>
@@ -36,7 +87,7 @@ export function FormularioStockProducto({
             id="stars"
             name="stars"
             value={datosForm.stars}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
             required
           >
             <option value="" disabled>
@@ -48,6 +99,9 @@ export function FormularioStockProducto({
             <option value={4}>⭐⭐⭐⭐</option>
             <option value={5}>⭐⭐⭐⭐⭐</option>
           </select>
+          {errores.stars && (
+            <span className={styles.errorText}>{errores.stars}</span>
+          )}
         </div>
       </div>
 
@@ -59,9 +113,12 @@ export function FormularioStockProducto({
           placeholder="Ej: EA SPORTS FC 24 PS4"
           name="title"
           value={datosForm.title}
-          onChange={manejarCambio}
+          onChange={handleInputChange}
           required
         />
+        {errores.title && (
+          <span className={styles.errorText}>{errores.title}</span>
+        )}
       </div>
 
       <div className={styles.campo}>
@@ -73,9 +130,12 @@ export function FormularioStockProducto({
           type="file"
           accept="image/*"
           name="image"
-          onChange={manejarCambioImagen}
+          onChange={handleFileChange}
           required={!modoEdicion}
         />
+        {errores.image && (
+          <span className={styles.errorText}>{errores.image}</span>
+        )}
         {modoEdicion && datosForm.image && (
           <div className={styles.previewContainer}>
             <img
@@ -96,9 +156,12 @@ export function FormularioStockProducto({
           name="descripcion"
           rows={3}
           value={datosForm.descripcion}
-          onChange={manejarCambio}
+          onChange={handleInputChange}
           required
         />
+        {errores.descripcion && (
+          <span className={styles.errorText}>{errores.descripcion}</span>
+        )}
       </div>
 
       <div className={styles.filaDoble}>
@@ -108,7 +171,7 @@ export function FormularioStockProducto({
             id="categoria"
             name="categoria"
             value={datosForm.categoria}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
             required
           >
             <option value="" disabled>
@@ -121,6 +184,9 @@ export function FormularioStockProducto({
             <option value="accion">Acción</option>
             <option value="simulacion">Simulación</option>
           </select>
+          {errores.categoria && (
+            <span className={styles.errorText}>{errores.categoria}</span>
+          )}
         </div>
 
         <div className={styles.campo}>
@@ -129,13 +195,16 @@ export function FormularioStockProducto({
             id="status"
             name="status"
             value={datosForm.status}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
           >
             <option value="">Ninguno</option>
             <option value="masVendido">Más Vendido</option>
             <option value="preventa">Preventa</option>
             <option value="ofertas">Ofertas</option>
           </select>
+          {errores.status && (
+            <span className={styles.errorText}>{errores.status}</span>
+          )}
         </div>
       </div>
 
@@ -149,9 +218,12 @@ export function FormularioStockProducto({
             step="0.01"
             name="price"
             value={datosForm.price}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
             required
           />
+          {errores.price && (
+            <span className={styles.errorText}>{errores.price}</span>
+          )}
         </div>
 
         <div className={styles.campo}>
@@ -163,9 +235,12 @@ export function FormularioStockProducto({
             placeholder="0"
             name="stock"
             value={datosForm.stock}
-            onChange={manejarCambio}
+            onChange={handleInputChange}
             required
           />
+          {errores.stock && (
+            <span className={styles.errorText}>{errores.stock}</span>
+          )}
         </div>
       </div>
 

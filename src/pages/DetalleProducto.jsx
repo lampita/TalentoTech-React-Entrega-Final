@@ -5,6 +5,7 @@ import { db } from "../firestore/config";
 import { IconoEstrellaRellena } from "../components/icons/IconoEstrellaRellena";
 import { IconoEstrellaVacia } from "../components/icons/IconoEstrellaVacia";
 import { Spinner } from "../components/spinner/Spinner";
+import { ImagenRota } from "../components/imagen-rota/ImagenRota";
 import { useCart } from "../context/CartContext";
 import styles from "./DetalleProducto.module.css";
 
@@ -15,6 +16,7 @@ export const DetalleProducto = () => {
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [imgError, setImgError] = useState(false);
 
   const { addToCart, favoritos, toggleFavorito } = useCart();
 
@@ -38,6 +40,7 @@ export const DetalleProducto = () => {
     const obtenerProductoDetalle = async () => {
       setCargando(true);
       setError(null);
+      setImgError(false);
 
       try {
         const productoRef = doc(db, "productos", id);
@@ -66,16 +69,22 @@ export const DetalleProducto = () => {
   if (error) return <p className={styles.errorText}>Error: {error}</p>;
 
   const totalEstrellas = Array(producto.stars || 0).fill(0);
+  const imageClassName = `${styles.gameImage} ${sinStock ? styles.imageSinStock : ""}`;
 
   return (
     <div className={styles.detalleContainer}>
       <div className={styles.productPreview}>
         <div className={styles.imageWrapper}>
-          <img
-            src={producto.image}
-            alt={producto.title}
-            className={`${styles.gameImage} ${sinStock ? styles.imageSinStock : ""}`}
-          />
+          {!producto.image || imgError ? (
+            <ImagenRota className={imageClassName} alt={producto.title} />
+          ) : (
+            <img
+              src={producto.image}
+              alt={producto.title}
+              className={imageClassName}
+              onError={() => setImgError(true)}
+            />
+          )}
           {sinStock && <span className={styles.badgeSinStock}>Sin Stock</span>}
         </div>
 
