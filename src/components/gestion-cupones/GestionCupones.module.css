@@ -171,14 +171,34 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 690px) {
   .tarjetaHorizontal {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .caratula {
+    align-self: center;
+  }
+
+  .filaSuperior {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .tituloJuego {
+    font-size: 1.15rem;
+    white-space: normal;
   }
 
   .acciones {
     width: 100%;
-    justify-content: flex-end;
     margin-top: 0.5rem;
+  }
+
+  .btnEliminar {
+    width: 100%;
+    text-align: center;
   }
 }
