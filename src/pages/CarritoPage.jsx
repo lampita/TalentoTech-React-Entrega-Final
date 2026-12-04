@@ -7,9 +7,10 @@ import { BotonEquis } from "../components/botones-mando/BotonEquis";
 import { BotonCuadrado } from "../components/botones-mando/BotonCuadrado";
 import { BotonCirculo } from "../components/botones-mando/BotonCirculo";
 import { Tooltip } from "react-tooltip";
-import styles from "./CarritoPage.module.css";
 import Alert from "react-bootstrap/Alert";
 import { Spinner } from "../components/spinner/Spinner";
+import { ImagenProducto } from "../components/handle-imagen-producto/ImagenProducto";
+import styles from "./CarritoPage.module.css";
 
 export const CarritoPage = () => {
   const {
@@ -56,7 +57,7 @@ export const CarritoPage = () => {
           {cart.map((item) => (
             <div key={item.id} className={styles.cartItem}>
               <div className={styles.itemImageContainer}>
-                <img
+                <ImagenProducto
                   src={item.image}
                   alt={item.title}
                   className={styles.itemImage}

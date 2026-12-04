@@ -5,8 +5,8 @@ import { db } from "../firestore/config";
 import { IconoEstrellaRellena } from "../components/icons/IconoEstrellaRellena";
 import { IconoEstrellaVacia } from "../components/icons/IconoEstrellaVacia";
 import { Spinner } from "../components/spinner/Spinner";
-import { ImagenRota } from "../components/imagen-rota/ImagenRota";
 import { useCart } from "../context/CartContext";
+import { ImagenProducto } from "../components/handle-imagen-producto/ImagenProducto";
 import styles from "./DetalleProducto.module.css";
 
 export const DetalleProducto = () => {
@@ -16,7 +16,7 @@ export const DetalleProducto = () => {
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
-  const [imgError, setImgError] = useState(false);
+
 
   const { addToCart, favoritos, toggleFavorito } = useCart();
 
@@ -40,7 +40,7 @@ export const DetalleProducto = () => {
     const obtenerProductoDetalle = async () => {
       setCargando(true);
       setError(null);
-      setImgError(false);
+
 
       try {
         const productoRef = doc(db, "productos", id);
@@ -75,16 +75,14 @@ export const DetalleProducto = () => {
     <div className={styles.detalleContainer}>
       <div className={styles.productPreview}>
         <div className={styles.imageWrapper}>
-          {!producto.image || imgError ? (
-            <ImagenRota className={imageClassName} alt={producto.title} />
-          ) : (
-            <img
+          {
+            <ImagenProducto
               src={producto.image}
               alt={producto.title}
               className={imageClassName}
-              onError={() => setImgError(true)}
+              
             />
-          )}
+          }
           {sinStock && <span className={styles.badgeSinStock}>Sin Stock</span>}
         </div>
 

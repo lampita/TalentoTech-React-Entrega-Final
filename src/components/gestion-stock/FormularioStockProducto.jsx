@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { validarFormularioProducto } from "../form-validaciones/FormValidaciones";
 import styles from "./FormularioStockProducto.module.css";
+import {ImagenProducto} from "../handle-imagen-producto/ImagenProducto"
 
 export function FormularioStockProducto({
   datosForm,
@@ -138,11 +139,10 @@ export function FormularioStockProducto({
         )}
         {modoEdicion && datosForm.image && (
           <div className={styles.previewContainer}>
-            <img
-              src={datosForm.image}
+            <ImagenProducto src={datosForm.image}
               alt={datosForm.title}
-              className={styles.previewImg}
-            />
+              className={styles.previewImg}/>
+            
             <span className={styles.previewTexto}>Carátula actual cargada</span>
           </div>
         )}

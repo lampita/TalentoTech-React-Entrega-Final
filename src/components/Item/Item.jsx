@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { IconoEstrellaVacia } from "../icons/IconoEstrellaVacia";
 import { IconoEstrellaRellena } from "../icons/IconoEstrellaRellena";
-import { ImagenRota } from "../imagen-rota/ImagenRota";
+import { ImagenProducto } from "../handle-imagen-producto/ImagenProducto";
 import styles from "./Item.module.css";
 
 export const Item = ({ game }) => {
@@ -11,11 +11,6 @@ export const Item = ({ game }) => {
   const { addToCart, favoritos, toggleFavorito } = useCart();
 
   const [isAdding, setIsAdding] = useState(false);
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  },);
 
   const isFavorite = favoritos.includes(id);
   const sinStock = !stock || Number(stock) <= 0;
@@ -35,16 +30,11 @@ export const Item = ({ game }) => {
     <div className={`${styles.gameCard} ${sinStock ? styles.cardSinStock : ""}`}>
       <Link to={`/producto/${id}`} className={styles.gameImageLink}>
         <div className={styles.gameImageContainer}>
-          {!image || imgError ? (
-            <ImagenRota className={styles.gameImage} alt={title} />
-          ) : (
-            <img
-              src={image}
-              alt={title}
-              className={styles.gameImage}
-              onError={() => setImgError(true)}
-            />
-          )}
+          <ImagenProducto
+            src={image}
+            alt={title}
+            className={styles.gameImage}
+          />
 
           {sinStock && <span className={styles.badgeSinStock}>Sin Stock</span>}
         </div>

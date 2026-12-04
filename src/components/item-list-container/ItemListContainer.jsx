@@ -41,6 +41,7 @@ export function ItemListContainer({ Mensaje }) {
         }));
 
         setProductos(listaProductos);
+        console.log(listaProductos);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -178,9 +179,7 @@ export function ItemListContainer({ Mensaje }) {
       {productosFiltrados.length > 0 ? (
         <ItemList productos={productosFiltrados} />
       ) : (
-        <p>
-          No se encontraron juegos que coincidan con la búsqueda o filtros.
-        </p>
+        <p>No se encontraron juegos que coincidan con la búsqueda o filtros.</p>
       )}
     </div>
   );

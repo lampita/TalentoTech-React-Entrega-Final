@@ -5,6 +5,7 @@ import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import styles from "./GestionStock.module.css";
 import { Tooltip } from "react-tooltip";
 import { Alert, Modal, Button } from "react-bootstrap";
+import { ImagenProducto } from "../handle-imagen-producto/ImagenProducto";
 
 const GestionStock = () => {
   const [productos, setProductos] = useState([]);
@@ -58,7 +59,8 @@ const GestionStock = () => {
           <Modal.Title>Confirmar eliminación</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          ¿Está seguro de que desea eliminar este producto? Esta acción no se puede deshacer.
+          ¿Está seguro de que desea eliminar este producto? Esta acción no se
+          puede deshacer.
         </Modal.Body>
         <Modal.Footer>
           <Button variant="secondary" onClick={() => setIdAEliminar(null)}>
@@ -92,7 +94,7 @@ const GestionStock = () => {
         <div className={styles.columnaLista}>
           {productos.map((prod) => (
             <article key={prod.id} className={styles.tarjetaHorizontal}>
-              <img
+              <ImagenProducto
                 src={prod.image}
                 alt={prod.title}
                 className={styles.caratula}
