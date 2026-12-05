@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import styles from "./NosotrosList.module.css";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../firestore/config";
+import { ImagenProducto } from "../handle-imagen-producto/ImagenProducto";
 
 function NosotrosList({ Mensaje, onCerrar }) {
   const [nosotros, setNosotros] = useState([]);
@@ -68,11 +69,10 @@ useEffect(() => {
       <ul className={styles.estiloLista}>
         {nosotros.map((miembro) => (
           <li key={miembro.id} className={styles.tarjeta}>
-            <img
-              src={miembro.foto}
+            <ImagenProducto        src={miembro.foto}
               alt={miembro.nombre}
-              className={styles.foto}
-            />
+              className={styles.foto} />
+
             <div
               style={{ display: "flex", flexDirection: "column", gap: "2px" }}
             >

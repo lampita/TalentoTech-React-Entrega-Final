@@ -37,30 +37,19 @@ export const ImagenRota = ({
           />
         </pattern>
       </defs>
-      <rect width="308" height="411" fill="url(#bg-grad)" />
-      <rect width="308" height="411" fill="url(#tech-grid)" opacity="0.6" />
-      <polygon
-        points="16,12 292,12 296,16 296,395 292,399 16,399 12,395 12,16"
-        fill="none"
-        stroke="#00d2ff"
-        strokeWidth="1.2"
-        opacity="0.4"
-      />
-      <path
-        d="M 12 36 L 12 12 L 36 12 M 272 12 L 296 12 L 296 36 M 12 375 L 12 399 L 36 399 M 272 399 L 296 399 L 296 375"
-        fill="none"
-        stroke="#00d2ff"
-        strokeWidth="2.5"
-      />
+      
+      
+
+
       <rect
         x="13"
-        y="13"
+        y="1"
         width="282"
-        height="26"
+        height="40"
         fill="url(#neon-grad)"
         opacity="0.85"
       />
-      <circle cx="280" cy="26" r="4" fill="#ff3b5c" />
+      <circle cx="280" cy="20" r="4" fill="#ffb73b" />
       <g transform="translate(154, 165)">
         <circle
           cx="0"
