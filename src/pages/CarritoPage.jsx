@@ -24,6 +24,9 @@ export const CarritoPage = () => {
   const navigate = useNavigate();
   const [alerta, setAlerta] = useState(null);
   const [procesandoPago, setProcesandoPago] = useState(false);
+  const [mensajeDePago, setMensajeDePago]=useState(true)
+  const primerMensaje="Tu Pago fue Rechazado por falta de fondos...";
+  const segundoMensaje="No insistas. No tenés fondos...";
 
   if (cart.length === 0) {
     return (
@@ -150,12 +153,12 @@ export const CarritoPage = () => {
               setProcesandoPago(true);
 
               setTimeout(
-                () => setAlerta("Tu Pago fue Rechazado por falta de fondos..."),
-                2000,
+                () => mensajeDePago ? setAlerta(primerMensaje):setAlerta(segundoMensaje),
+                1000,
               );
-
-              setTimeout(() => setAlerta(null), 4000);
-              setTimeout(() => setProcesandoPago(false), 4000);
+              setMensajeDePago(!mensajeDePago)
+              setTimeout(() => setAlerta(null), 3500);
+              setTimeout(() => setProcesandoPago(false), 3500);
             }}
           >
             Finalizar Compra
